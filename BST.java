@@ -88,7 +88,34 @@ public class BST<E extends Comparable<E>/*, T extends Treeable<E>*/>
     // recalculates levels
     public void removeNode(E item)
     {
-        throw new UnsupportedOperationException("not implemented.  Please implement this method in BST");       
+        Treeable<E> node = findNode(item);
+        if (node == null)
+            return;
+
+        if (node.getLeft() != null && node.getRight() != null)
+        {
+            Treeable<E> next = node.getRight();
+            while (next.getLeft() != null)
+                next = next.getLeft();
+            E nextValue = next.getValue();
+            removeNode(nextValue);
+            node.setValue(nextValue);
+            return;
+        }
+
+        Treeable<E> child;
+        if (node.getLeft() != null)
+            child = node.getLeft();
+        else
+            child = node.getRight();
+
+        Treeable<E> parent = parentOf(node);
+        if (parent == null)
+            rootNode = child;
+        else if (parent.getLeft() == node)
+            parent.setLeft(child);
+        else
+            parent.setRight(child);
     }
     //returns parent BstNode of given BstNode.
     private Treeable<E> parentOf(Treeable<E> child)
