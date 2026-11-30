@@ -311,8 +311,16 @@ public class BST<E extends Comparable<E>/*, T extends Treeable<E>*/>
         return isBalanced(rootNode);
     }
 
-    private boolean isBalanced(Treeable currentNode){
-        throw new UnsupportedOperationException("not implemented.  Please implement this method in BST");
+    private boolean isBalanced(Treeable<E> currentNode){
+        if (currentNode == null)
+            return true;
+
+        int leftLevels = calculateLevelsFrom(currentNode.getLeft());
+        int rightLevels = calculateLevelsFrom(currentNode.getRight());
+        if (Math.abs(leftLevels - rightLevels) > 1)
+            return false;
+
+        return isBalanced(currentNode.getLeft()) && isBalanced(currentNode.getRight());
     }
     //returns true if given element is found
     public boolean contains(E i)
@@ -423,7 +431,13 @@ public List<E> inOrderTraversal(){
     //adds the values from ArrayList<E> values starting at position start and going to position end, to the BST
     private void bstFromList(ArrayList<E> values, int start, int end)
     {
-        throw new UnsupportedOperationException("not implemented.  Please implement this method in BST");
+        if (start > end)
+            return;
+
+        int mid = (start + end) / 2;
+        addNode(values.get(mid));
+        bstFromList(values, start, mid - 1);
+        bstFromList(values, mid + 1, end);
     }  
 
     public E minValue()
